@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Dashboard Page -->
+<div class="dashboard-page">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <div class="welcome-text">
+            <div class="welcome-greeting" id="welcomeGreeting">Good Morning! 👋</div>
+            <h1 class="welcome-name">Welcome back, <span id="dashUserName">Student</span></h1>
+            <p class="welcome-sub">Ready to continue your AI/ML journey? You're on a <strong id="dashStreak">0</strong>-day streak! 🔥</p>
+        </div>
+        <div class="welcome-art">
+            <div class="floating-cards">
+                <div class="float-card fc1"><i class="fas fa-brain"></i></div>
+                <div class="float-card fc2"><i class="fas fa-robot"></i></div>
+                <div class="float-card fc3"><i class="fas fa-code"></i></div>
+                <div class="float-card fc4"><i class="fas fa-chart-bar"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+        <div class="stat-card gradient-purple">
+            <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="stat-info">
+                <div class="stat-num" id="statXP">1,250</div>
+                <div class="stat-label">Total XP</div>
+            </div>
+            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> +50 today</div>
+        </div>
+        <div class="stat-card gradient-blue">
+            <div class="stat-icon"><i class="fas fa-comments"></i></div>
+            <div class="stat-info">
+                <div class="stat-num" id="statConvos">0</div>
+                <div class="stat-label">AI Sessions</div>
+            </div>
+        </div>
+        <div class="stat-card gradient-cyan">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+                <div class="stat-num" id="statTopics">0</div>
+                <div class="stat-label">Topics Done</div>
+            </div>
+        </div>
+        <div class="stat-card gradient-pink">
+            <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+            <div class="stat-info">
+                <div class="stat-num" id="statQuizAvg">0%</div>
+                <div class="stat-label">Quiz Average</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="dashboard-grid">
+        <!-- Quick Ask -->
+        <div class="dash-card quick-ask-card">
+            <div class="card-header">
+                <h3><i class="fas fa-bolt"></i> Quick Ask AI</h3>
+            </div>
+            <div class="quick-ask-wrap">
+                <div class="quick-ask-input-row">
+                    <input type="text" id="quickAskInput" placeholder="Ask anything about AI, ML, Python..." 
+                           onkeypress="if(event.key==='Enter') quickAsk()">
+                    <button class="btn-send" onclick="quickAsk()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="quick-chips">
+                    <span class="chip" onclick="setQuickAsk('What is machine learning?')">What is machine learning?</span>
+                    <span class="chip" onclick="setQuickAsk('Explain neural networks simply')">Explain neural networks</span>
+                    <span class="chip" onclick="setQuickAsk('Python for beginners')">Python basics</span>
+                    <span class="chip" onclick="setQuickAsk('What is gradient descent?')">Gradient descent</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Cards -->
+        <div class="dash-card subjects-card">
+            <div class="card-header">
+                <h3><i class="fas fa-book-open"></i> Continue Learning</h3>
+                <a href="/subjects" class="card-link">View all →</a>
+            </div>
+            <div class="subjects-grid" id="dashSubjects">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Activity Chart -->
+        <div class="dash-card activity-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-bar"></i> Weekly Activity</h3>
+            </div>
+            <div class="activity-chart" id="activityChart">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="dash-card progress-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-pie"></i> Learning Progress</h3>
+                <a href="/progress" class="card-link">Details →</a>
+            </div>
+            <div class="progress-list" id="dashProgressList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Recent Chats -->
+        <div class="dash-card recent-chats-card">
+            <div class="card-header">
+                <h3><i class="fas fa-history"></i> Recent Conversations</h3>
+                <a href="/chat" class="card-link">New Chat →</a>
+            </div>
+            <div class="recent-chats-list" id="recentChatsList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Daily Goal -->
+        <div class="dash-card goal-card">
+            <div class="card-header">
+                <h3><i class="fas fa-bullseye"></i> Today's Goal</h3>
+            </div>
+            <div class="goal-content">
+                <div class="goal-circle">
+                    <svg viewBox="0 0 36 36" class="goal-svg">
+                        <path class="goal-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path class="goal-fill" id="goalCircleFill" stroke-dasharray="40, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    </svg>
+                    <div class="goal-pct" id="goalPct">40%</div>
+                </div>
+                <div class="goal-info">
+                    <p class="goal-title">Complete 3 AI sessions</p>
+                    <p class="goal-sub" id="goalSub">1 of 3 completed</p>
+                    <div class="goal-items">
+                        <div class="goal-item done"><i class="fas fa-check"></i> Ask 5 questions</div>
+                        <div class="goal-item" id="goalItem2"><i class="fas fa-circle"></i> Complete a quiz</div>
+                        <div class="goal-item" id="goalItem3"><i class="fas fa-circle"></i> Study 1 topic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggested Topics -->
+        <div class="dash-card suggestions-card">
+            <div class="card-header">
+                <h3><i class="fas fa-lightbulb"></i> Suggested for You</h3>
+            </div>
+            <div class="suggestions-list" id="suggestionsList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Leaderboard / Flashcard teaser -->
+        <div class="dash-card flashcard-card">
+            <div class="card-header">
+                <h3><i class="fas fa-layer-group"></i> Daily Flashcard</h3>
+            </div>
+            <div class="flashcard-preview" id="flashcardPreview">
+                <div class="fc-question" id="fcQuestion">What is supervised learning?</div>
+                <div class="fc-answer" id="fcAnswer" style="display:none">
+                    Supervised learning trains a model on labeled examples (input → correct output) so it can predict outputs for new inputs.
+                </div>
+                <div class="fc-actions">
+                    <button class="btn-sm btn-outline" onclick="flipFlashcard()"><i class="fas fa-sync"></i> Flip</button>
+                    <button class="btn-sm btn-primary" onclick="nextFlashcard()"><i class="fas fa-forward"></i> Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

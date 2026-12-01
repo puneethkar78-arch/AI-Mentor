@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="progress-page">
+    <div class="page-header">
+        <div>
+            <h1>📈 Learning Progress</h1>
+            <p>Track your journey, strengths, and areas for improvement</p>
+        </div>
+        <div class="time-filter">
+            <button class="filter-btn active" data-range="week" onclick="setTimeRange('week',this)">Week</button>
+            <button class="filter-btn" data-range="month" onclick="setTimeRange('month',this)">Month</button>
+            <button class="filter-btn" data-range="all" onclick="setTimeRange('all',this)">All Time</button>
+        </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats-row" id="progressStats"></div>
+
+    <div class="progress-grid">
+        <!-- Subject Progress -->
+        <div class="progress-card full-width">
+            <div class="card-header">
+                <h3><i class="fas fa-book-open"></i> Subject Progress</h3>
+            </div>
+            <div class="subject-progress-list" id="subjectProgressList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Weekly Activity -->
+        <div class="progress-card">
+            <div class="card-header">
+                <h3><i class="fas fa-calendar-week"></i> Weekly Activity</h3>
+            </div>
+            <div class="weekly-chart" id="weeklyChart">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Quiz Performance -->
+        <div class="progress-card">
+            <div class="card-header">
+                <h3><i class="fas fa-trophy"></i> Quiz Performance</h3>
+            </div>
+            <div class="quiz-performance" id="quizPerformance">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Strengths & Weaknesses -->
+        <div class="progress-card">
+            <div class="card-header">
+                <h3><i class="fas fa-bullseye"></i> Strengths & Focus Areas</h3>
+            </div>
+            <div class="strengths-wrap" id="strengthsWrap">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="progress-card">
+            <div class="card-header">
+                <h3><i class="fas fa-lightbulb"></i> Personalized Recommendations</h3>
+            </div>
+            <div class="recommendations-list" id="recommendationsList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/progress.js"></script>
+{% endblock %}

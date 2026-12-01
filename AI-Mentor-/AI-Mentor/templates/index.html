@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mentor – Intelligent AI/ML Educational Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+    <style>
+        body { margin: 0; overflow: hidden; }
+        .landing { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-primary); }
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="landing">
+        <div class="landing-content">
+            <div class="landing-logo">
+                <div class="brand-orb large-orb"></div>
+            </div>
+            <h1 class="landing-title">AI <span class="grad-text">Mentor</span></h1>
+            <p class="landing-sub">Your intelligent AI/ML learning companion</p>
+            <div class="landing-actions">
+                <button class="btn-primary btn-lg" onclick="window.location='/dashboard'">
+                    <i class="fas fa-rocket"></i> Launch App
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Auto-redirect to dashboard after checking auth
+        setTimeout(() => { window.location.href = '/dashboard'; }, 300);
+    </script>
+</body>
+</html>

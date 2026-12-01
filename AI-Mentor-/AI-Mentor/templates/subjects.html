@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="subjects-page">
+    <div class="page-header">
+        <div>
+            <h1>Learning Subjects <span class="badge-count" id="subjectCount">10</span></h1>
+            <p>Explore comprehensive AI/ML learning modules with topics, examples, and practice</p>
+        </div>
+        <div class="page-header-actions">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects(this.value)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="filterByLevel('all', this)">All</button>
+        <button class="filter-tab" data-filter="Beginner" onclick="filterByLevel('Beginner', this)">Beginner</button>
+        <button class="filter-tab" data-filter="Intermediate" onclick="filterByLevel('Intermediate', this)">Intermediate</button>
+        <button class="filter-tab" data-filter="Advanced" onclick="filterByLevel('Advanced', this)">Advanced</button>
+    </div>
+
+    <!-- Subjects grid -->
+    <div class="subjects-grid-full" id="subjectsGrid">
+        <!-- Populated by JS -->
+    </div>
+
+    <!-- Subject Detail Modal -->
+    <div class="modal-overlay" id="subjectModal" style="display:none" onclick="closeSubjectModal(event)">
+        <div class="modal-container subject-modal">
+            <div class="subject-modal-header" id="subjectModalHeader">
+                <div class="subject-modal-icon" id="subjectModalIcon"></div>
+                <div>
+                    <h2 id="subjectModalName"></h2>
+                    <div id="subjectModalLevel" class="subject-level-badge"></div>
+                </div>
+                <button class="modal-close" onclick="closeSubjectModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="subject-modal-body">
+                <p id="subjectModalDesc" class="subject-modal-desc"></p>
+
+                <div class="modal-actions">
+                    <button class="btn-primary" id="subjectChatBtn" onclick="chatAboutSubject()">
+                        <i class="fas fa-comments"></i> Ask AI About This
+                    </button>
+                    <button class="btn-outline" id="subjectQuizBtn" onclick="takeSubjectQuiz()">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                </div>
+
+                <h3 class="topics-header"><i class="fas fa-list"></i> Topics in This Subject</h3>
+                <div class="topics-list" id="subjectTopicsList"></div>
+
+                <h3 class="topics-header" style="margin-top:1.5rem"><i class="fas fa-lightbulb"></i> Try Asking</h3>
+                <div class="sample-questions" id="subjectSampleQuestions"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/subjects.js"></script>
+{% endblock %}

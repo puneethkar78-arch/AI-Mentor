@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="roadmap-page">
+    <div class="page-header">
+        <div>
+            <h1>🗺️ Learning Roadmap</h1>
+            <p>Your personalized path from beginner to AI/ML expert</p>
+        </div>
+    </div>
+
+    <div class="roadmap-tabs">
+        <button class="roadmap-tab active" onclick="showRoadmap('beginner', this)">🌱 Beginner</button>
+        <button class="roadmap-tab" onclick="showRoadmap('intermediate', this)">📈 Intermediate</button>
+        <button class="roadmap-tab" onclick="showRoadmap('advanced', this)">🚀 Advanced</button>
+        <button class="roadmap-tab" onclick="showRoadmap('specialist', this)">🎓 Specialist</button>
+    </div>
+
+    <div class="roadmap-container" id="roadmapContainer">
+        <!-- Populated by JS -->
+    </div>
+</div>
+
+<script src="/static/js/roadmap.js"></script>
+{% endblock %}

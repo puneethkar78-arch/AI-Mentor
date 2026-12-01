@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="quiz-page">
+    <!-- Quiz Setup -->
+    <div id="quizSetup" class="quiz-section">
+        <div class="page-header">
+            <div>
+                <h1>🎯 Quiz Generator</h1>
+                <p>Test your knowledge with AI-generated quizzes on any AI/ML topic</p>
+            </div>
+        </div>
+
+        <div class="quiz-setup-grid">
+            <div class="quiz-config-card">
+                <h3><i class="fas fa-cog"></i> Configure Your Quiz</h3>
+
+                <div class="form-group">
+                    <label>Select Subject</label>
+                    <div class="subject-select-grid" id="quizSubjectGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Questions</label>
+                    <div class="num-select">
+                        <button class="num-btn active" data-num="5" onclick="selectNum(5, this)">5</button>
+                        <button class="num-btn" data-num="10" onclick="selectNum(10, this)">10</button>
+                        <button class="num-btn" data-num="15" onclick="selectNum(15, this)">15</button>
+                        <button class="num-btn" data-num="20" onclick="selectNum(20, this)">20</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Difficulty</label>
+                    <div class="difficulty-select">
+                        <button class="diff-btn" data-diff="easy" onclick="selectDiff('easy', this)">
+                            <i class="fas fa-smile"></i> Easy
+                        </button>
+                        <button class="diff-btn active" data-diff="medium" onclick="selectDiff('medium', this)">
+                            <i class="fas fa-meh"></i> Medium
+                        </button>
+                        <button class="diff-btn" data-diff="hard" onclick="selectDiff('hard', this)">
+                            <i class="fas fa-frown"></i> Hard
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full btn-lg" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+            </div>
+
+            <div class="quiz-history-card">
+                <h3><i class="fas fa-history"></i> Recent Quiz History</h3>
+                <div class="quiz-history-list" id="quizHistoryList">
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>No quizzes taken yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Taking -->
+    <div id="quizTaking" class="quiz-section" style="display:none">
+        <div class="quiz-taking-header">
+            <div class="quiz-info">
+                <span class="quiz-subject-badge" id="quizSubjectBadge">Machine Learning</span>
+                <span class="quiz-progress-label">Question <span id="currentQ">1</span> of <span id="totalQ">10</span></span>
+            </div>
+            <div class="quiz-timer">
+                <i class="fas fa-clock"></i>
+                <span id="quizTimer">00:00</span>
+            </div>
+            <button class="btn-sm btn-outline" onclick="exitQuiz()">
+                <i class="fas fa-times"></i> Exit
+            </button>
+        </div>
+
+        <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div>
+        </div>
+
+        <div class="quiz-question-card" id="quizQuestionCard">
+            <div class="question-num">Question <span id="qNum">1</span></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <div class="quiz-nav">
+            <button class="btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quiz Results -->
+    <div id="quizResults" class="quiz-section" style="display:none">
+        <div class="results-header">
+            <div class="results-score-circle" id="resultsScoreCircle">
+                <div class="score-num" id="resultsScore">0%</div>
+                <div class="score-label">Score</div>
+            </div>
+            <div class="results-summary">
+                <h2 id="resultsTitle">Quiz Complete!</h2>
+                <p id="resultsMsg">Here's how you did:</p>
+                <div class="results-stats">
+                    <div class="rs-stat green"><i class="fas fa-check"></i> <span id="correctCount">0</span> Correct</div>
+                    <div class="rs-stat red"><i class="fas fa-times"></i> <span id="wrongCount">0</span> Wrong</div>
+                    <div class="rs-stat blue"><i class="fas fa-clock"></i> <span id="timeTaken">0s</span></div>
+                    <div class="rs-stat yellow"><i class="fas fa-star"></i> <span id="xpEarned">0 XP</span> Earned</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-actions">
+            <button class="btn-primary" onclick="retakeQuiz()">
+                <i class="fas fa-redo"></i> Retake Quiz
+            </button>
+            <button class="btn-outline" onclick="reviewAnswers()">
+                <i class="fas fa-search"></i> Review Answers
+            </button>
+            <button class="btn-outline" onclick="goToQuizSetup()">
+                <i class="fas fa-arrow-left"></i> New Quiz
+            </button>
+        </div>
+
+        <div class="results-review" id="resultsReview">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/quiz.js"></script>
+{% endblock %}

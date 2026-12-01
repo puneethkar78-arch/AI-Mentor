@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="chat-page">
+    <!-- Chat Sidebar -->
+    <div class="chat-sidebar" id="chatSidebar">
+        <div class="chat-sidebar-header">
+            <h3><i class="fas fa-comments"></i> Conversations</h3>
+            <button class="btn-icon" onclick="startNewChat()" title="New Chat">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+
+        <!-- Mode selector -->
+        <div class="mode-selector">
+            <label class="mode-label">Learning Mode</label>
+            <div class="mode-tabs">
+                <button class="mode-tab active" data-mode="beginner" onclick="setMode('beginner')">
+                    <i class="fas fa-seedling"></i> Beginner
+                </button>
+                <button class="mode-tab" data-mode="technical" onclick="setMode('technical')">
+                    <i class="fas fa-cog"></i> Technical
+                </button>
+                <button class="mode-tab" data-mode="exam" onclick="setMode('exam')">
+                    <i class="fas fa-graduation-cap"></i> Exam
+                </button>
+                <button class="mode-tab" data-mode="code" onclick="setMode('code')">
+                    <i class="fas fa-code"></i> Code
+                </button>
+            </div>
+        </div>
+
+        <!-- Subject filter -->
+        <div class="subject-filter">
+            <label class="mode-label">Subject</label>
+            <select id="chatSubjectFilter" class="select-input" onchange="filterBySubject(this.value)">
+                <option value="general">All Subjects</option>
+                <option value="machine-learning">Machine Learning</option>
+                <option value="deep-learning">Deep Learning</option>
+                <option value="python-programming">Python</option>
+                <option value="data-science">Data Science</option>
+                <option value="nlp">NLP</option>
+                <option value="artificial-intelligence">Artificial Intelligence</option>
+                <option value="computer-vision">Computer Vision</option>
+                <option value="generative-ai">Generative AI</option>
+                <option value="statistics">Statistics & Math</option>
+            </select>
+        </div>
+
+        <!-- Search -->
+        <div class="chat-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="chatSearch" placeholder="Search conversations..." oninput="filterConversations(this.value)">
+        </div>
+
+        <!-- Conversations list -->
+        <div class="conversations-list" id="conversationsList">
+            <div class="empty-convos">
+                <i class="fas fa-comment-slash"></i>
+                <p>No conversations yet</p>
+                <button class="btn-sm btn-primary" onclick="startNewChat()">Start Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Main -->
+    <div class="chat-main" id="chatMain">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <button class="btn-icon show-on-mobile" onclick="toggleChatSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="chat-title-wrap">
+                <div class="chat-ai-avatar">
+                    <i class="fas fa-robot"></i>
+                    <span class="online-dot"></span>
+                </div>
+                <div>
+                    <div class="chat-ai-name">AI Mentor</div>
+                    <div class="chat-convo-title" id="chatConvoTitle">New Conversation</div>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <div class="ai-mode-badge" id="aiModeBadge">
+                    <i class="fas fa-seedling"></i> Beginner Mode
+                </div>
+                <button class="btn-icon" onclick="exportChat()" title="Export chat">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="btn-icon" onclick="clearChat()" title="Clear chat">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <button class="btn-icon" onclick="startNewChat()" title="New chat">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="messages-area" id="messagesArea">
+            <!-- Welcome Screen -->
+            <div class="chat-welcome" id="chatWelcome">
+                <div class="welcome-ai-icon">
+                    <div class="ai-orb">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+                <h2>Hi! I'm your AI Mentor 👋</h2>
+                <p>Ask me anything about AI, Machine Learning, Python, Data Science, and more. I'm here to help you learn!</p>
+
+                <div class="suggestion-chips-grid">
+                    <div class="suggestion-chip" onclick="sendSuggestion('What is machine learning? Explain simply')">
+                        <i class="fas fa-brain"></i> What is machine learning?
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('Explain neural networks with an analogy')">
+                        <i class="fas fa-network-wired"></i> Neural networks explained
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('Write a Python ML example with scikit-learn')">
+                        <i class="fas fa-code"></i> Python ML example
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('What is the difference between AI and ML?')">
+                        <i class="fas fa-question"></i> AI vs ML difference
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('How does gradient descent work?')">
+                        <i class="fas fa-chart-line"></i> Gradient descent
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('Explain deep learning architectures')">
+                        <i class="fas fa-layer-group"></i> Deep learning architectures
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('What is data preprocessing and why is it important?')">
+                        <i class="fas fa-database"></i> Data preprocessing
+                    </div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('What is the transformer architecture in NLP?')">
+                        <i class="fas fa-comment-dots"></i> Transformer architecture
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages injected here -->
+            <div id="messagesList"></div>
+
+            <!-- Typing indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display:none">
+                <div class="typing-avatar"><i class="fas fa-robot"></i></div>
+                <div class="typing-bubble">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <!-- Demo mode warning -->
+            <div class="demo-banner" id="demoBanner">
+                <i class="fas fa-info-circle"></i>
+                <span>Running in <strong>Demo Mode</strong>. <a href="/settings">Configure AI API key</a> for real responses.</span>
+                <button onclick="document.getElementById('demoBanner').style.display='none'"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="input-container">
+                <div class="input-toolbar">
+                    <button class="toolbar-btn" onclick="insertCodeBlock()" title="Insert code block">
+                        <i class="fas fa-code"></i>
+                    </button>
+                    <button class="toolbar-btn" onclick="uploadFile()" title="Upload file (coming soon)" disabled>
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                </div>
+
+                <div class="input-row">
+                    <textarea id="chatInput" 
+                              placeholder="Ask me anything about AI, ML, Python..."
+                              rows="1"
+                              onkeydown="handleInputKeydown(event)"
+                              oninput="autoResize(this)"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <div class="input-footer">
+                    <span class="char-count" id="charCount">0 chars</span>
+                    <span class="ai-info">Powered by AI Mentor</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="/static/js/chat.js"></script>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="settings-page">
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-cog"></i> Settings</h1>
+            <p>Configure your AI Mentor experience</p>
+        </div>
+    </div>
+
+    <div class="settings-grid">
+        <!-- Profile -->
+        <div class="settings-card">
+            <div class="settings-section-title"><i class="fas fa-user"></i> Profile</div>
+            <div class="profile-section">
+                <div class="avatar-selector">
+                    <div class="avatar-preview" id="avatarPreview">A</div>
+                    <div class="color-swatches">
+                        <div class="swatch" style="background:#7c3aed" onclick="setAvatarColor('#7c3aed')"></div>
+                        <div class="swatch" style="background:#2563eb" onclick="setAvatarColor('#2563eb')"></div>
+                        <div class="swatch" style="background:#059669" onclick="setAvatarColor('#059669')"></div>
+                        <div class="swatch" style="background:#dc2626" onclick="setAvatarColor('#dc2626')"></div>
+                        <div class="swatch" style="background:#d97706" onclick="setAvatarColor('#d97706')"></div>
+                        <div class="swatch" style="background:#be185d" onclick="setAvatarColor('#be185d')"></div>
+                        <div class="swatch" style="background:#0891b2" onclick="setAvatarColor('#0891b2')"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="settingsName" class="text-input" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="settingsEmail" class="text-input" placeholder="email@example.com" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="settingsBio" class="text-input" placeholder="Tell us about your learning goals..." rows="3"></textarea>
+                </div>
+                <button class="btn-primary" onclick="saveProfile()">
+                    <i class="fas fa-save"></i> Save Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Configuration (KEY FEATURE) -->
+        <div class="settings-card ai-config-card">
+            <div class="settings-section-title"><i class="fas fa-robot"></i> AI Configuration</div>
+            <div class="ai-config-status" id="aiConfigStatus">
+                <div class="status-row">
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot-lg" id="configStatusDot"></span>
+                        <span id="configStatusText">Demo Mode Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>AI Provider</label>
+                <div class="provider-select">
+                    <label class="provider-option">
+                        <input type="radio" name="provider" value="gemini" checked onchange="updateModelOptions()">
+                        <span class="provider-card">
+                            <span class="provider-icon">🤖</span>
+                            <span>Google Gemini</span>
+                            <span class="provider-badge free">Free Tier</span>
+                        </span>
+                    </label>
+                    <label class="provider-option">
+                        <input type="radio" name="provider" value="openai" onchange="updateModelOptions()">
+                        <span class="provider-card">
+                            <span class="provider-icon">🧠</span>
+                            <span>OpenAI</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>API Key <span class="label-hint">(stored only in your session)</span></label>
+                <div class="input-wrap">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="apiKeyInput" placeholder="Enter your API key..." autocomplete="off">
+                    <button class="toggle-pass" onclick="togglePass('apiKeyInput')"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="helper-text">
+                    <i class="fas fa-shield-alt"></i> API keys are stored securely in your session and never exposed to other users.
+                    Get a free Gemini key at <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Model</label>
+                <select id="modelSelect" class="select-input">
+                    <option value="">Auto-select (recommended)</option>
+                    <option value="gemini-1.5-flash">Gemini 1.5 Flash (Fast)</option>
+                    <option value="gemini-1.5-pro">Gemini 1.5 Pro (Powerful)</option>
+                    <option value="gemini-2.0-flash-exp">Gemini 2.0 Flash (Latest)</option>
+                </select>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn-primary" onclick="saveApiConfig()">
+                    <i class="fas fa-save"></i> Save & Connect
+                </button>
+                <button class="btn-outline btn-danger" onclick="clearApiConfig()">
+                    <i class="fas fa-trash"></i> Clear
+                </button>
+                <button class="btn-outline" onclick="testApiConnection()">
+                    <i class="fas fa-plug"></i> Test Connection
+                </button>
+            </div>
+
+            <div id="apiTestResult" style="display:none" class="api-test-result"></div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="settings-card">
+            <div class="settings-section-title"><i class="fas fa-palette"></i> Appearance</div>
+            <div class="form-group">
+                <label>Theme</label>
+                <div class="theme-select">
+                    <button class="theme-option active" id="themeDark" onclick="applyTheme('dark')">
+                        <i class="fas fa-moon"></i> Dark
+                    </button>
+                    <button class="theme-option" id="themeLight" onclick="applyTheme('light')">
+                        <i class="fas fa-sun"></i> Light
+                    </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Font Size</label>
+                <div class="slider-wrap">
+                    <span>Small</span>
+                    <input type="range" id="fontSizeSlider" min="13" max="18" value="15" oninput="applyFontSize(this.value)">
+                    <span>Large</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Preferences -->
+        <div class="settings-card">
+            <div class="settings-section-title"><i class="fas fa-graduation-cap"></i> Learning Preferences</div>
+            <div class="form-group">
+                <label>Default Learning Mode</label>
+                <select class="select-input" id="defaultMode">
+                    <option value="beginner">🌱 Beginner – Simple explanations</option>
+                    <option value="technical">⚙️ Technical – Detailed with math</option>
+                    <option value="exam">🎓 Exam – Key points & definitions</option>
+                    <option value="code">💻 Code – Focus on implementation</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Daily Goal</label>
+                <select class="select-input" id="dailyGoal">
+                    <option value="casual">Casual (1 session/day)</option>
+                    <option value="regular" selected>Regular (3 sessions/day)</option>
+                    <option value="intensive">Intensive (5 sessions/day)</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="savePreferences()">
+                <i class="fas fa-save"></i> Save Preferences
+            </button>
+        </div>
+
+        <!-- Data & Export -->
+        <div class="settings-card">
+            <div class="settings-section-title"><i class="fas fa-database"></i> Data & Export</div>
+            <div class="data-actions">
+                <button class="data-btn" onclick="exportAllChats()">
+                    <i class="fas fa-download"></i>
+                    <span>Export All Chats</span>
+                    <small>Download as JSON</small>
+                </button>
+                <button class="data-btn" onclick="exportProgress()">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Export Progress</span>
+                    <small>Download as CSV</small>
+                </button>
+                <button class="data-btn danger" onclick="clearAllData()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Clear All Data</span>
+                    <small>Cannot be undone</small>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/settings.js"></script>
+{% endblock %}
